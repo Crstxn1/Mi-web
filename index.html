@@ -1,0 +1,411 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cristian Mancilla | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mancity: '#6CABDD',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/lucide@latest">
+    </script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js">
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900 font-sans antialiased selection:bg-mancity/20">
+    <div id="app">
+        <!-- Navbar Sticky -->
+        <nav
+        class="sticky top-0 z-50 bg-white/85 backdrop-blur-lg border-b border-gray-100 shadow-sm transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#" @click.prevent="scrollToSection('hero')"
+                    class="text-xl sm:text-2xl font-heading font-extrabold text-gray-900 tracking-tight hover:text-mancity transition-colors duration-300">
+                    Cristian<span class="text-mancity">.dev</span>
+                </a>
+
+                <!-- Desktop Links -->
+                <div class="hidden sm:flex items-center gap-1">
+                    <button @click="scrollToSection('about')"
+                    class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-mancity hover:bg-mancity/5 rounded-lg transition-all duration-200">
+                    {{ t.nav_about }}
+                </button>
+                <button @click="scrollToSection('business')"
+                class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-mancity hover:bg-mancity/5 rounded-lg transition-all duration-200">
+                {{ t.nav_business }}
+            </button>
+            <button @click="scrollToSection('music')"
+            class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-mancity hover:bg-mancity/5 rounded-lg transition-all duration-200">
+            {{ t.nav_music }}
+        </button>
+    </div>
+
+    <!-- Right side: Lang Switcher + Mobile Menu -->
+    <div class="flex items-center gap-3">
+        <!-- Language Switcher -->
+        <button @click="toggleLang"
+        class="px-3 py-1.5 rounded-full border-2 border-mancity text-mancity hover:bg-mancity hover:text-white transition-all duration-300 text-xs sm:text-sm font-semibold tracking-wide uppercase">
+        {{ lang === 'es' ? 'EN' : 'ES' }}
+    </button>
+
+    <!-- Mobile Menu Button -->
+    <button @click="toggleMobileMenu"
+    class="sm:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors duration-200">
+    <i data-lucide="menu"></i>
+</button>
+</div>
+</div>
+
+<!-- Mobile Menu Dropdown -->
+<div v-show="mobileMenuOpen"
+class="sm:hidden border-t border-gray-100 bg-white/95 backdrop-blur-lg pb-3 pt-1 animate-[fadeIn_0.2s_ease-in-out]">
+<button @click="scrollToSection('about'); mobileMenuOpen = false"
+class="block w-full text-left px-4 py-2.5 text-sm font-medium text-gray-600 hover:text-mancity hover:bg-mancity/5 rounded-lg transition-all duration-200">
+{{ t.nav_about }}
+</button>
+<button @click="scrollToSection('business'); mobileMenuOpen = false"
+class="block w-full text-left px-4 py-2.5 text-sm font-medium text-gray-600 hover:text-mancity hover:bg-mancity/5 rounded-lg transition-all duration-200">
+{{ t.nav_business }}
+</button>
+<button @click="scrollToSection('music'); mobileMenuOpen = false"
+class="block w-full text-left px-4 py-2.5 text-sm font-medium text-gray-600 hover:text-mancity hover:bg-mancity/5 rounded-lg transition-all duration-200">
+{{ t.nav_music }}
+</button>
+</div>
+</div>
+</nav>
+
+<!-- Hero Section -->
+<section id="hero" class="relative pt-20 pb-16 sm:pt-28 sm:pb-24 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+        <!-- Profile Image -->
+        <div class="relative inline-block mb-8">
+            <img
+            :src="profileImage"
+            alt="Cristian Mancilla"
+            class="w-36 h-36 sm:w-44 sm:h-44 rounded-full object-cover border-4 border-mancity shadow-xl shadow-mancity/20 mx-auto transition-transform duration-500 hover:scale-105"
+            >
+            <div class="absolute -bottom-2 -right-2 bg-mancity text-white rounded-full p-2 shadow-lg">
+                <i data-lucide="zap" class="w-5 h-5"></i>
+            </div>
+        </div>
+
+        <!-- Name & Title -->
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-heading font-extrabold text-gray-900 mb-3 tracking-tight">
+            {{ t.hero_title }}
+        </h1>
+        <p class="text-xl sm:text-2xl font-heading font-semibold text-mancity mb-5">
+            {{ t.hero_subtitle }}
+        </p>
+        <p class="text-base sm:text-lg text-gray-500 max-w-2xl mx-auto mb-8 leading-relaxed">
+            {{ t.hero_description }}
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a :href="githubUrl" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-2.5 px-7 py-3.5 bg-gray-900 text-white font-semibold rounded-xl hover:bg-gray-800 hover:shadow-lg hover:shadow-gray-900/20 transition-all duration-300 transform hover:-translate-y-0.5">
+                <i data-lucide="github" class="w-5 h-5"></i>
+                {{ t.hero_github }}
+            </a>
+            <button @click="scrollToSection('about')"
+            class="inline-flex items-center gap-2.5 px-7 py-3.5 border-2 border-gray-200 text-gray-700 font-semibold rounded-xl hover:border-mancity hover:text-mancity hover:shadow-lg hover:shadow-mancity/10 transition-all duration-300 transform hover:-translate-y-0.5">
+            <i data-lucide="chevron-down" class="w-5 h-5"></i>
+            {{ t.nav_about }}
+        </button>
+    </div>
+</div>
+<!-- Decorative element -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-mancity/3 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="py-20 sm:py-28 bg-gray-50 px-4">
+    <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+            <span class="inline-block px-4 py-1.5 bg-mancity/10 text-mancity text-sm font-semibold rounded-full uppercase tracking-wider mb-4">
+                {{ lang === 'es' ? 'Conóceme' : 'Get to know me' }}
+            </span>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-gray-900">
+                {{ t.about_title }}
+            </h2>
+            <div class="w-20 h-1 bg-mancity mx-auto mt-4 rounded-full"></div>
+        </div>
+        <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-8 sm:p-10">
+            <p class="text-lg sm:text-xl text-gray-600 leading-relaxed text-center sm:text-left">
+                {{ t.about_text }}
+            </p>
+            <div class="mt-8 flex flex-wrap justify-center sm:justify-start gap-3">
+                <span class="px-4 py-2 bg-gray-50 text-gray-700 rounded-full text-sm font-medium border border-gray-200">🎸 Guitar Hero</span>
+                <span class="px-4 py-2 bg-gray-50 text-gray-700 rounded-full text-sm font-medium border border-gray-200">🤘 Metallica</span>
+                <span class="px-4 py-2 bg-gray-50 text-gray-700 rounded-full text-sm font-medium border border-gray-200">🎵 Skrillex</span>
+                <span class="px-4 py-2 bg-gray-50 text-gray-700 rounded-full text-sm font-medium border border-gray-200">⚽ Man City</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Business & Tech Cards -->
+<section id="business" class="py-20 sm:py-28 px-4">
+    <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-14">
+            <span class="inline-block px-4 py-1.5 bg-mancity/10 text-mancity text-sm font-semibold rounded-full uppercase tracking-wider mb-4">
+                {{ lang === 'es' ? 'Lo que hago' : 'What I do' }}
+            </span>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-gray-900">
+                {{ t.business_title }}
+            </h2>
+            <div class="w-20 h-1 bg-mancity mx-auto mt-4 rounded-full"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Card Template -->
+            <div v-for="card in businessCards" :key="card.icon"
+            class="group bg-white rounded-2xl border border-gray-100 p-8 shadow-sm hover:shadow-xl hover:shadow-mancity/10 hover:border-mancity/30 transition-all duration-400 transform hover:-translate-y-1">
+            <div class="w-14 h-14 bg-mancity/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-mancity group-hover:text-white transition-all duration-400">
+                <i :data-lucide="card.icon" class="w-7 h-7 text-mancity group-hover:text-white transition-colors duration-400"></i>
+            </div>
+            <h3 class="text-xl font-heading font-bold text-gray-900 mb-3">
+                {{ t[card.titleKey] }}
+            </h3>
+            <p class="text-gray-500 leading-relaxed">
+                {{ t[card.descKey] }}
+            </p>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- Top 3 Albums -->
+<section id="music" class="py-20 sm:py-28 bg-gray-50 px-4">
+    <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-14">
+            <span class="inline-block px-4 py-1.5 bg-mancity/10 text-mancity text-sm font-semibold rounded-full uppercase tracking-wider mb-4">
+                {{ lang === 'es' ? 'Mi Banda Sonora' : 'My Soundtrack' }}
+            </span>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-gray-900">
+                {{ t.music_title }}
+            </h2>
+            <p class="text-gray-500 mt-2 text-lg">{{ t.music_subtitle }}</p>
+            <div class="w-20 h-1 bg-mancity mx-auto mt-4 rounded-full"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div v-for="album in albums" :key="album.title"
+            class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:shadow-mancity/10 transition-all duration-400 overflow-hidden group">
+            <!-- Album Cover -->
+            <div class="relative overflow-hidden aspect-square">
+                <img :src="album.image" :alt="album.title"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end justify-center pb-4 gap-3">
+                    <a :href="album.youtube" target="_blank" rel="noopener noreferrer"
+                        class="bg-white/90 backdrop-blur-sm text-gray-900 p-2.5 rounded-full hover:bg-white hover:scale-110 transition-all duration-300 shadow-lg"
+                        :title="'YouTube - ' + album.title">
+                        <i data-lucide="play" class="w-5 h-5"></i>
+                    </a>
+                    <a :href="album.spotify" target="_blank" rel="noopener noreferrer"
+                        class="bg-white/90 backdrop-blur-sm text-gray-900 p-2.5 rounded-full hover:bg-white hover:scale-110 transition-all duration-300 shadow-lg"
+                        :title="'Spotify - ' + album.title">
+                        <i data-lucide="headphones" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+            <!-- Album Info -->
+            <div class="p-5">
+                <h3 class="text-lg font-heading font-bold text-gray-900 truncate">{{ album.title }}</h3>
+                <p class="text-sm text-gray-500">{{ album.artist }}</p>
+                <div class="mt-3 flex gap-2">
+                    <a :href="album.youtube" target="_blank" rel="noopener noreferrer"
+                        class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-red-50 text-red-600 text-xs font-semibold rounded-lg hover:bg-red-100 transition-colors duration-200">
+                        <i data-lucide="play" class="w-3.5 h-3.5"></i> YouTube
+                    </a>
+                    <a :href="album.spotify" target="_blank" rel="noopener noreferrer"
+                        class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-green-50 text-green-600 text-xs font-semibold rounded-lg hover:bg-green-100 transition-colors duration-200">
+                        <i data-lucide="headphones" class="w-3.5 h-3.5"></i> Spotify
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-white py-10 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+        <!-- Left: Logo & Copyright -->
+        <div class="flex items-center gap-3">
+            <img :src="manCityBadge" alt="Manchester City" class="w-8 h-8 opacity-80 hover:opacity-100 transition-opacity duration-300">
+            <span class="text-sm text-gray-400">
+                &copy; {{ currentYear }} {{ t.footer_text }}
+            </span>
+        </div>
+        <!-- Right: GitHub Link -->
+        <a :href="githubUrl" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-mancity transition-colors duration-300">
+            <i data-lucide="github" class="w-4 h-4"></i>
+            GitHub
+        </a>
+    </div>
+</footer>
+</div>
+
+<script>
+    const { createApp, ref, computed, onMounted, onUpdated, nextTick } = Vue;
+
+    createApp({
+        setup() {
+            const lang = ref('es');
+            const mobileMenuOpen = ref(false);
+            const currentYear = new Date().getFullYear();
+
+            // Static assets
+            const profileImage = 'https://upload.wikimedia.org/wikipedia/en/thumb/b/bd/Metallica_-_...And_Justice_for_All_cover.jpg/250px-Metallica-_...And_Justice_for_All_cover.jpg';
+            const manCityBadge = 'https://upload.wikimedia.org/wikipedia/en/eb/eb/Manchester_City_FC_badge.svg';
+            const githubUrl = 'https://github.com/Crstxn1';
+
+            // Albums data
+            const albums = [{
+                title: '...And Justice For All',
+                artist: 'Metallica',
+                image: 'https://upload.wikimedia.org/wikipedia/en/thumb/b/bd/Metallica_-_...And_Justice_for_All_cover.jpg/250px-Metallica-_...And_Justice_for_All_cover.jpg',
+                youtube: 'https://www.youtube.com/results?search_query=and+justice+for+all+metallica+full+album',
+                spotify: 'https://open.spotify.com/album/6Eycw3dwcDMEFSqkUvLQ7g',
+            }, {
+                title: 'Ride The Lightning',
+                artist: 'Metallica',
+                image: 'https://upload.wikimedia.org/wikipedia/en/thumb/f/f4/Ridetl.png/250px-Ridetl.png',
+                youtube: 'https://www.youtube.com/results?search_query=ride+the+lightning+metallica+full+album',
+                spotify: 'https://open.spotify.com/album/05DePtm7oQMdL3Uzw2Jmsc',
+            }, {
+                title: 'Recess',
+                artist: 'Skrillex',
+                image: 'https://upload.wikimedia.org/wikipedia/en/thumb/3/3c/Skrillex_Recess_album_cover.png/250px-Skrillex_Recess_album_cover.png',
+                youtube: 'https://www.youtube.com/results?search_query=skrillex+recess+full+album',
+                spotify: 'https://open.spotify.com/album/7rf1qZJ6hGSlPN7K9ChdVE',
+            }];
+
+            // Business cards config
+            const businessCards = [
+                { icon: 'gamepad-2', titleKey: 'card1_title', descKey: 'card1_desc' },
+                { icon: 'shirt', titleKey: 'card2_title', descKey: 'card2_desc' },
+                { icon: 'code-2', titleKey: 'card3_title', descKey: 'card3_desc' },
+            ];
+
+            // Translations
+            const translations = {
+                es: {
+                    nav_about: 'Sobre mí',
+                    nav_business: 'Negocios',
+                    nav_music: 'Música',
+                    hero_title: 'Cristian Mancilla',
+                    hero_subtitle: 'Emprendedor & Desarrollador en Formación',
+                    hero_description: '19 años. Apasionado por la tecnología, los negocios y la música. Construyendo mi camino en el mundo digital.',
+                    hero_github: 'Ver GitHub',
+                    about_title: 'Sobre Mí',
+                    about_text: 'Tengo 19 años y una mentalidad emprendedora que me impulsa a aprender constantemente. Me apasiona la tecnología, el soporte técnico de consolas, el diseño en Canva y el mundo de la compra/venta. Estoy dando mis primeros pasos en Python y control de versiones con Git y GitHub, con la visión de convertirme en un desarrollador fullstack. Cuando no estoy codeando o haciendo negocios, me encontrarás jugando Guitar Hero o escuchando Metallica y Skrillex.',
+                    business_title: 'Negocios & Habilidades',
+                    card1_title: 'Console Tech',
+                    card1_desc: 'Limpieza profesional, venta y desbloqueo de consolas. Soporte técnico especializado para gamers.',
+                    card2_title: 'Soccer Curator',
+                    card2_desc: 'Venta de camisetas de fútbol originales y ediciones especiales. Curador de las mejores equipaciones.',
+                    card3_title: 'Tech Stack',
+                    card3_desc: 'Python (Básico), Git, GitHub y Diseño en Canva. Aprendiendo y construyendo proyectos reales.',
+                    music_title: 'Top 3 Álbumes',
+                    music_subtitle: 'La banda sonora de mi vida',
+                    footer_text: 'Hecho con pasión por Cristian Mancilla',
+                },
+                en: {
+                    nav_about: 'About Me',
+                    nav_business: 'Business',
+                    nav_music: 'Music',
+                    hero_title: 'Cristian Mancilla',
+                    hero_subtitle: 'Entrepreneur & Developer in Training',
+                    hero_description: '19 years old. Passionate about technology, business and music. Building my path in the digital world.',
+                    hero_github: 'View GitHub',
+                    about_title: 'About Me',
+                    about_text: 'I am 19 years old with an entrepreneurial mindset that drives me to constantly learn. I am passionate about technology, console technical support, Canva design, and the world of buying and selling. I am taking my first steps in Python and version control with Git and GitHub, with the vision of becoming a fullstack developer. When I\'m not coding or doing business, you\'ll find me playing Guitar Hero or listening to Metallica and Skrillex.',
+                    business_title: 'Business & Skills',
+                    card1_title: 'Console Tech',
+                    card1_desc: 'Professional cleaning, sales and console unlocking. Specialized technical support for gamers.',
+                    card2_title: 'Soccer Curator',
+                    card2_desc: 'Sale of original football jerseys and special editions. Curator of the best kits.',
+                    card3_title: 'Tech Stack',
+                    card3_desc: 'Python (Basic), Git, GitHub and Canva Design. Learning and building real projects.',
+                    music_title: 'Top 3 Albums',
+                    music_subtitle: 'The soundtrack of my life',
+                    footer_text: 'Made with passion by Cristian Mancilla',
+                }
+            };
+
+            const t = computed(() => translations[lang.value]);
+
+            function toggleLang() {
+                lang.value = lang.value === 'es' ? 'en' : 'es';
+            }
+
+            function toggleMobileMenu() {
+                mobileMenuOpen.value = !mobileMenuOpen.value;
+            }
+
+            function scrollToSection(id) {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.scrollIntoView({ behavior: 'smooth' });
+                }
+                mobileMenuOpen.value = false;
+            }
+
+            // Lifecycle hooks for Lucide icons
+            onMounted(() => {
+                lucide.createIcons();
+            });
+
+            onUpdated(() => {
+                nextTick(() => {
+                    lucide.createIcons();
+                });
+            });
+
+            return {
+                lang,
+                t,
+                mobileMenuOpen,
+                currentYear,
+                profileImage,
+                manCityBadge,
+                githubUrl,
+                albums,
+                businessCards,
+                toggleLang,
+                toggleMobileMenu,
+                scrollToSection,
+            };
+        }
+    }).mount('#app');
+</script>
+</body>
+</html>
+```
